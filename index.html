@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nahid's Note</title>
+<style>
+    :root {
+        --primary-color: #244855;    /* Dark teal */
+        --secondary-color: #90aead;  /* Soft grey-teal */
+        --accent-color: #e64833;     /* Vibrant coral */
+        --light-color: #fbe9d0;     /* Creamy parchment */
+        --text-color: #244855;       /* Dark teal */
+        --border-color: #90aead;     /* Soft grey-teal */
+        --success-color: #4a8c4e;   /* Muted green */
+        --background-color: #f5f9fa; /* Very light blue */
+        --container-color: #ffffff;  /* White */
+    }
+    
+    body {
+        background: var(--background-color);
+        font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        color: var(--text-color);
+    }
+    
+    header {
+        background: var(--primary-color);
+        width: 100%;
+        padding: 20px 0;
+        text-align: center;
+        color: var(--light-color);
+        font-size: 1.8em;
+        font-weight: 600;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+    }
+    
+    .container {
+        width: 90%;
+        max-width: 900px;
+        background: var(--container-color);
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(36, 72, 85, 0.1);
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 1px solid var(--border-color);
+    }
+    
+    textarea {
+        width: 100%;
+        height: 500px;
+        background: var(--light-color);
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 20px;
+        font-size: 1em;
+        line-height: 1.6;
+        resize: none;
+        box-sizing: border-box;
+        transition: all 0.3s;
+        font-family: 'Segoe UI', 'Roboto', sans-serif;
+        display: none;
+        color: var(--text-color);
+        background-image: linear-gradient(transparent, transparent 24px, rgba(230, 72, 51, 0.05) 25px);
+        background-size: 100% 25px;
+    }
+    
+    textarea:focus {
+        border-color: var(--accent-color);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(230, 72, 51, 0.2);
+    }
+    
+    #loginForm {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        max-width: 400px;
+    }
+    
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    label {
+        font-weight: 500;
+        color: var(--primary-color);
+    }
+    
+    input {
+        padding: 12px 15px;
+        font-size: 1em;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        transition: all 0.3s;
+        background-color: white;
+        color: var(--text-color);
+    }
+    
+    input::placeholder {
+        color: #90aead;
+    }
+    
+    input:focus {
+        border-color: var(--accent-color);
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(230, 72, 51, 0.2);
+    }
+    
+    .button-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    button {
+        flex: 1;
+        padding: 12px;
+        font-size: 1em;
+        font-weight: 500;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    #loginBtn {
+        background: var(--accent-color);
+        color: white;
+    }
+    
+    #loginBtn:hover {
+        background: #d1402e;
+        transform: translateY(-2px);
+    }
+    
+    #signupBtn {
+        background: var(--secondary-color);
+        color: white;
+    }
+    
+    #signupBtn:hover {
+        background: #7f9a99;
+        transform: translateY(-2px);
+    }
+    
+    .status {
+        margin-top: 20px;
+        padding: 12px;
+        border-radius: 6px;
+        text-align: center;
+        display: none;
+    }
+    
+    .error {
+        background: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+    
+    .success {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+    
+    footer {
+        margin-top: auto;
+        width: 100%;
+        padding: 15px 0;
+        text-align: center;
+        color: var(--secondary-color);
+        font-size: 0.9em;
+        border-top: 1px solid var(--border-color);
+        background-color: white;
+    }
+    
+    @media (max-width: 600px) {
+        .container {
+            padding: 20px;
+        }
+        
+        header {
+            font-size: 1.5em;
+            padding: 15px 0;
+        }
+        
+        .button-group {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+<body>
+<header>Nahid's Note</header>
+
+<div class="container">
+    <!-- Login Form -->
+    <div id="loginForm">
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+        </div>
+        
+        <div class="button-group">
+            <button id="loginBtn">Login</button>
+            <button id="signupBtn">Sign Up</button>
+        </div>
+        
+        <div id="statusMessage" class="status"></div>
+    </div>
+
+    <!-- Notebook -->
+    <textarea id="note" placeholder="Start writing your thoughts here..."></textarea>
+</div>
+
+<footer>
+    &copy; <span id="year"></span> Nahid's Note 
+</footer>
+
+<!-- Firebase -->
+<script type="module">
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js";
+    import { 
+        getAuth, signInWithEmailAndPassword, 
+        createUserWithEmailAndPassword, onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js";
+    import { 
+        getDatabase, ref, set, onValue 
+    } from "https://www.gstatic.com/firebasejs/10.13.1/firebase-database.js";
+
+    // Firebase Config (replace with your own)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDBlIklZIK2vlwO84l9DRgZHUOoGAiMHz0",
+  authDomain: "mynote-bbdfe.firebaseapp.com",
+  databaseURL: "https://mynote-bbdfe-default-rtdb.firebaseio.com",
+  projectId: "mynote-bbdfe",
+  storageBucket: "mynote-bbdfe.firebasestorage.app",
+  messagingSenderId: "392642934411",
+  appId: "1:392642934411:web:8df58044ab99bc9fec468e"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const noteEl = document.getElementById("note");
+    const loginForm = document.getElementById("loginForm");
+    const statusMessage = document.getElementById("statusMessage");
+
+    function showMessage(message, type) {
+        statusMessage.textContent = message;
+        statusMessage.className = "status " + type;
+        statusMessage.style.display = "block";
+        setTimeout(() => {
+            statusMessage.style.display = "none";
+        }, 5000);
+    }
+
+    // Login
+    document.getElementById("loginBtn").addEventListener("click", () => {
+        const email = document.getElementById("email").value;
+        const pass = document.getElementById("password").value;
+        
+        if (!email || !pass) {
+            showMessage("Please fill in all fields", "error");
+            return;
+        }
+        
+        signInWithEmailAndPassword(auth, email, pass)
+            .catch(err => showMessage("Login error: " + err.message, "error"));
+    });
+
+    // Sign Up
+    document.getElementById("signupBtn").addEventListener("click", () => {
+        const email = document.getElementById("email").value;
+        const pass = document.getElementById("password").value;
+        
+        if (!email || !pass) {
+            showMessage("Please fill in all fields", "error");
+            return;
+        }
+        
+        if (pass.length < 6) {
+            showMessage("Password should be at least 6 characters", "error");
+            return;
+        }
+        
+        createUserWithEmailAndPassword(auth, email, pass)
+            .then(() => showMessage("Account created successfully!", "success"))
+            .catch(err => showMessage("Signup error: " + err.message, "error"));
+    });
+
+    // Auth State
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            loginForm.style.display = "none";
+            noteEl.style.display = "block";
+
+            // Auto-load note
+            const noteRef = ref(db, "notes/" + user.uid + "/content");
+            onValue(noteRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    noteEl.value = snapshot.val();
+                }
+            });
+
+            // Auto-save on typing with debounce
+            let saveTimeout;
+            noteEl.addEventListener("input", () => {
+                clearTimeout(saveTimeout);
+                saveTimeout = setTimeout(() => {
+                    set(ref(db, "notes/" + user.uid), { 
+                        content: noteEl.value,
+                        lastUpdated: new Date().toISOString()
+                    });
+                }, 1000);
+            });
+
+        } else {
+            loginForm.style.display = "flex";
+            noteEl.style.display = "none";
+        }
+    });
+</script>
+</body>
+</html>
